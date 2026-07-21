@@ -77,7 +77,26 @@ class OfflineSlidingWindowAttn(nn.Module):
             device(str, default = "cpu"): parameter device for GroupRMSNorm, if applying qk norm
         """
         super().__init__()
-        raise NotImplementedError("TODO: Assignment4 - Task1")
+        self.head_dim = head_dim
+        self.num_q_head = num_q_head
+        self.num_kv_head = num_kv_head
+        self.qkv_pack_format = qkv_pack_format
+        self.qkv_layout = qkv_layout
+        self.window_size = window_size
+        self.causal = causal
+        self.softmax_dropout_rate = softmax_dropout_rate
+        self.softmax_dropout_seed = softmax_dropout_seed
+        self.softmax_scale = softmax_scale
+        self.softmax_cap = softmax_cap
+        self.softmax_temp = softmax_temp
+        self.softmax_clip_range = softmax_clip_range
+        self.apply_qk_norm = apply_qk_norm
+        self.group_size = group_size
+        self.eps = eps
+        self.init_range = init_range
+        self.init_seed = init_seed
+        self.dtype = dtype
+        self.device = device
     
     def forward(
         self,
